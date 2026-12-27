@@ -1,0 +1,24 @@
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { margin: 0; background: #f3f2ef; color: #1d2226; }
+.app { max-width: 1120px; margin: 0 auto; padding: 1.25rem; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.topbar h1 { margin: 0; font-size: 1.4rem; }
+.topbar p { margin: 0.25rem 0 0; color: #5e5e5e; }
+.mode-toggle button { padding: 0.5rem 0.9rem; border: 1px solid #0a66c2; background: #fff; color: #0a66c2; cursor: pointer; }
+.mode-toggle button.active { background: #0a66c2; color: #fff; }
+.toolbar, .exclude-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; }
+.toolbar input[type='search'], .exclude-row input, select { padding: 0.45rem 0.65rem; border: 1px solid #c5c5c5; border-radius: 6px; background: #fff; }
+.pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.7rem; background: #fff; border: 1px solid #c5c5c5; border-radius: 999px; font-size: 0.9rem; }
+.chip { border: none; background: #e8f1fa; color: #0a66c2; padding: 0.3rem 0.6rem; border-radius: 999px; cursor: pointer; }
+.summary { display: flex; gap: 1.5rem; padding: 0.65rem 1rem; background: #fff; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #e0dfdc; }
+.split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; }
+.list { display: flex; flex-direction: column; gap: 0.5rem; }
+.card { text-align: left; padding: 0.85rem; background: #fff; border: 1px solid #e0dfdc; border-radius: 8px; cursor: pointer; }
+.card.selected { border-color: #0a66c2; box-shadow: 0 0 0 1px #0a66c2; }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
+.badge { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px; text-transform: uppercase; }
+.badge.verified { background: #e6f4ea; color: #137333; }
+.badge.conflict { background: #fce8e6; color: #c5221f; }
+.badge.unclear { background: #fef7e0; color: #b06000; }
+.detail { background: #fff; border: 1px solid #e0dfdc; border-radius: 8px; padding: 1.25rem; }
+.meta { color: #5e5e5e; font-size: 0.9rem; }
