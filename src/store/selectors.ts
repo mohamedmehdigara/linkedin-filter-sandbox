@@ -1,72 +1,27 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { DatePostedWindow, FilterState, WorkplaceMode } from '../domain/types';
+import { createSelector } from '@reduxjs/toolkit';
+import { auditLinkedInJob } from '../domain/auditEngine';
+import type { RootState } from './store';
 
-export const DEFAULT_FILTERS: FilterState = {
-  modes: ['remote'],
-  strictMode: true,
-  datePosted: 'any',
-  easyApplyOnly: false,
-  hidePromoted: true,
-  excludeKeywords: ['relocate'],
-  query: '',
-};
+export const selectAuditedJobs = createSelector(
+  (state: RootState) => state.jobs.items,
+  (state: RootState) => state.filters,
+  (items, filters) => items.map((job) => auditLinkedInJob(job, filters))
+);
 
-export const filtersSlice = createSlice({
-  name: 'filters',
-  initialState: DEFAULT_FILTERS,
-  reducers: {
-    toggleMode(state, action: PayloadAction<WorkplaceMode>) {
-      const m = action.payload;
-      state.modes = state.modes.includes(m)
-        ? state.modes.filter((x) => x !== m)
-        : [...state.modes, m];
-    },
-    setStrictMode(state, action: PayloadAction<boolean>) {
-      state.strictMode = action.payload;
-    },
-    setDatePosted(state, action: PayloadAction<DatePostedWindow>) {
-      state.datePosted = action.payload;
-    },
-    toggleEasyApply(state) {
-      state.easyApplyOnly = !state.easyApplyOnly;
-    },
-    toggleHidePromoted(state) {
-      state.hidePromoted = !state.hidePromoted;
-    },
-    setQuery(state, action: PayloadAction<string>) {
-      state.query = action.payload;
-    },
-    addExcludeKeyword(state, action: PayloadAction<string>) {
-      const kw = action.payload.trim().toLowerCase();
-      if (kw && !state.excludeKeywords.includes(kw)) state.excludeKeywords.push(kw);
-    },
-    removeExcludeKeyword(state, action: PayloadAction<string>) {
-      state.excludeKeywords = state.excludeKeywords.filter((k) => k !== action.payload);
-    },
-    resetFilters() {
-      return {
-        modes: [],
-        strictMode: false,
-        datePosted: 'any' as DatePostedWindow,
-        easyApplyOnly: false,
-        hidePromoted: false,
-        excludeKeywords: [],
-        query: '',
-      };
-    },
-  },
-});
-
-export const {
-  toggleMode,
-  setStrictMode,
-  setDatePosted,
-  toggleEasyApply,
-  toggleHidePromoted,
-  setQuery,
-  addExcludeKeyword,
-  removeExcludeKeyword,
-  resetFilters,
-} = filtersSlice.actions;
-
-export default filtersSlice.reducer;
+export const selectFeedView = createSelector(
+  selectAuditedJobs,
+  (state: RootState) => state.filters.strictMode,
+  (audited, strictMode) => ({
+    visible: audited.filter((a) =>
+      strictMode ? a.passesStrictSandbox : a.passesLinkedInDefault
+    ),
+    total: audited.length,
+    conflictsBlocked: audited.filter(
+      (a) => a.status === 'conflict' && !a.passesStrictSandbox
+    ).length,
+    promotedBlocked: audited.filter(
+      (a) => a.job.isPromoted && !a.passesStrictSandbox
+    ).length,
+    audited,
+  })
+);

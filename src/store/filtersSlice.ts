@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { DatePostedWindow, FilterState, WorkplaceMode } from '../domain/types';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { DatePostedWindow, FilterState, WorkplaceMode } from '../domain/types';
 
 export const DEFAULT_FILTERS: FilterState = {
   modes: ['remote'],

@@ -1,4 +1,4 @@
-import { LinkedInJobListing } from '../domain/types';
+import type { LinkedInJobListing } from '../domain/types';
 
 export const MOCK_JOBS: LinkedInJobListing[] = [
   {

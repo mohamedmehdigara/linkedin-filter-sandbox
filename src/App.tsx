@@ -1,5 +1,4 @@
-import { FormEvent, useState } from 'react';
-import { WORKPLACE_MODES, type DatePostedWindow } from './domain/types';
+import { type FormEvent, useState } from 'react';import { WORKPLACE_MODES, type DatePostedWindow } from './domain/types';
 import { useAppDispatch, useAppSelector } from './store/hooks';
 import {
   addExcludeKeyword,

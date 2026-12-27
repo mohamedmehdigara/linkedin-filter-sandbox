@@ -1,9 +1,9 @@
 import {
   CODE_TO_MODE,
-  DatePostedWindow,
-  FilterState,
+  type DatePostedWindow,
+  type FilterState,
   LINKEDIN_WT_CODE,
-  WorkplaceMode,
+  type WorkplaceMode,
 } from './types';
 
 const VALID_DATES: DatePostedWindow[] = ['any', 'r86400', 'r604800', 'r2592000'];

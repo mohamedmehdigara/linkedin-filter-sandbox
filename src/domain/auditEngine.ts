@@ -1,9 +1,9 @@
 import {
-  AuditedLinkedInJob,
-  FilterState,
-  LinkedInJobListing,
+  type AuditedLinkedInJob,
+  type FilterState,
+  type LinkedInJobListing,
   MAX_HOURS_BY_WINDOW,
-  VerificationStatus,
+  type VerificationStatus,
 } from './types';
 
 const NEGATED_ONSITE = /\b(no|zero|without)\s+(on[- ]?site|in[- ]?office)\b/i;

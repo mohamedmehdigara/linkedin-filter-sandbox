@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { MOCK_JOBS } from '../data/mockJobs';
-import { LinkedInJobListing } from '../domain/types';
+import type { LinkedInJobListing } from '../domain/types';
 
 interface JobsState {
   items: LinkedInJobListing[];
